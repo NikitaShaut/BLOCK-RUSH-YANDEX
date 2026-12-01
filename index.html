@@ -1905,6 +1905,19 @@ settingsVibration.addEventListener('click', () => {
 document.getElementById('again').addEventListener('click',newGame);
 document.getElementById('restart').addEventListener('click',newGame);
 document.getElementById('sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪':'♫̸';if(soundOn)playTone()});
+
+// Yandex Games SDK initialization
+if (window.YaGames) {
+    YaGames.init()
+        .then((sdk) => {
+            window.ysdk = sdk;
+            sdk.features.LoadingAPI?.ready();
+        })
+        .catch((error) => {
+            console.error('Yandex SDK initialization error:', error);
+        });
+}
+
 })();
 </script>
 </body>
